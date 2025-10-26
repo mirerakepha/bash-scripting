@@ -1,0 +1,26 @@
+#!/bin/bash
+
+#add the file in a good location
+#    sudo mv update /usr/local/bin/update
+#Change permission such that its owned by root
+#    sudo chown root:root /usr/local/bin/update
+#Then just type ->update on your terminal 
+release_file=/etc/os-release
+
+if grep -q "Arch" $release_file
+then
+  #host based on arch distro
+  sudo pacman update
+fi
+if grep -q "Fedora" $release_file
+then
+  #based on redhat
+  sudo dnf update
+fi
+if grep -q "Ubuntu" $release_file
+then
+  #based on ubuntu
+  sudo apt update
+  sudo apt dist-upgrade
+fi
+

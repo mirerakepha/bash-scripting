@@ -1,0 +1,26 @@
+#!/bin/bash
+
+echo "On success the exit code is 0 otherwise failure"
+
+package=neofetch
+sudo dnf install $package
+if [ $? -eq 0 ]
+then
+  echo "The installation of $package was successfull"
+  echo "The command is availabe at:"
+  which $package
+else
+  echo "$package failed to install"
+fi
+
+
+
+
+directory=/notexist
+if [ -d $directory ]
+then
+ echo "The directory $directory exists"
+else
+  echo "The directory $directory does not exist"
+fi
+echo "the eit code is $?"

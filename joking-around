@@ -1,0 +1,45 @@
+#!/bin/bash
+
+directory=justme
+if [ -d $directory ]
+then
+  echo "The directory $directory exists."
+  sleep 1
+  cd $directory
+  echo "Navigating into the directory"
+  sleep 1
+  ls
+  sleep 1
+  echo "Hello World im just messing around scripting" >> create-a-file
+  echo "Lets create a second file and copy contents into it"
+  touch fal.txt
+  sleep 1
+  cat create-a-file > fal.txt
+else
+  echo "The directory $directory does not exist"
+  sleep 2
+  mkdir $directory
+  echo "Creating $directory"
+  sleep 1
+  echo "Creation of $directory complete"
+  sleep 1
+  cd $directory
+  echo "navigating into the directory"
+  sleep 1
+  touch create-a-file
+  sleep 1
+  ls
+  echo "Hello world just scripting around" >> create-a-file
+  echo "Lets create another file"
+  sleep 1
+  touch fal.txt
+  ls
+  sleep 1
+  cat create-a-file >> fal.txt
+fi
+
+
+
+
+
+
